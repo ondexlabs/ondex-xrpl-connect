@@ -1,0 +1,45 @@
+{
+  "name": "@ondex/xrpl-connect",
+  "version": "0.1.0",
+  "description": "Ondex extension and mobile wallet adapter for XRPL Connect",
+  "homepage": "https://ondex.money/en/developers/walletconnect",
+  "license": "MIT",
+  "repository": "github:ondexlabs/ondex-xrpl-connect",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "pnpm run build && node --test test/*.test.mjs",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@ondex/dapp-client": "0.3.0",
+    "@walletconnect/sign-client": "2.26.1",
+    "@walletconnect/types": "2.26.1",
+    "@walletconnect/utils": "2.26.1",
+    "ripple-keypairs": "3.1.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "xrpl": "^5.0.0",
+    "xrpl-connect": "1.1.0"
+  },
+  "peerDependencies": {
+    "xrpl": "^5.0.0",
+    "xrpl-connect": "^1.1.0"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
